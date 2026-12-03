@@ -33,7 +33,7 @@ Move everything to a single folder and allow all the scripts to execute by using
 Make a desktop file for the python file, make sure to set exec as python3 /path/to/python.py.
 Set a keybind for the bash (.sh) file in your desktop environment. It's a toggle, meaning every time you execute the command, it toggles the autoclicker on and off.
 
-<img width="939" height="744" alt="image" src="https://github.com/user-attachments/assets/804d25a5-dae2-4729-a3f3-d56a5f1f3579" />
+<img width="313" height="248" alt="image" src="https://github.com/user-attachments/assets/804d25a5-dae2-4729-a3f3-d56a5f1f3579" />
 
 
 No, the keys section currently does nothing. Mad? Well code it yourself. I'm not doing it yet.
