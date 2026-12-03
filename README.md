@@ -33,7 +33,8 @@ Move everything to a single folder and allow all the scripts to execute by using
 Make a desktop file for the python file, make sure to set exec as python3 /path/to/python.py.
 Set a keybind for the bash (.sh) file in your desktop environment. It's a toggle, meaning every time you execute the command, it toggles the autoclicker on and off.
 
-<img width="408" height="307" alt="image" src="https://github.com/user-attachments/assets/5d97a7b3-c8b3-49de-87f1-87f77b86ab03" />
+<img width="939" height="744" alt="image" src="https://github.com/user-attachments/assets/804d25a5-dae2-4729-a3f3-d56a5f1f3579" />
+
 
 No, the keys section currently does nothing. Mad? Well code it yourself. I'm not doing it yet.
 Also, it breaks online cps tests. its too fast. I don't remember clearly but this can easily go into the hundreds and maybe thousands of cps. Don't thank me, thank the creator of ydotool.
