@@ -3,16 +3,28 @@
 from PyQt6 import QtCore, QtGui, QtWidgets
 from pathlib import Path
 import re
-clickering = "click -D $TOTALTIME"
+clickering = "click -D 0.01"
 scrollering = "mousemove -w"
 
 def dothething(button, clicktype):
-    # button
     path = Path(__file__).parent / "autoclick.sh"
     text = path.read_text()
+    variables = dict(re.findall(r'([A-Z_]+)="([^"]*)"', text))
+
     if button == "null" or clicktype == "null":
+        if (variables["TYPE"]) == "click -D $TOTALTIME":
+            print("ydotool", (variables["TYPE"]).replace("$TOTALTIME","0.01"),(variables["BUTTON"]))
+        else:
+            print("ydotool", (variables["TYPE"]).replace("$TOTALTIME",(variables["BUTTON"])))
+        print("sleep",float((variables["TIME"]))*float(variables["UNIT"]))
         return
 
+    if clicktype == clickering:
+        ui.label.setText("Click every:")
+    if clicktype == scrollering:
+        ui.label.setText("Scroll every:")
+
+    # button
     text = re.sub(
         r'BUTTON=".*?"',
         f'BUTTON="{button}"',
@@ -31,9 +43,11 @@ def dothething(button, clicktype):
     #command
     variables = dict(re.findall(r'([A-Z_]+)="([^"]*)"', text))
     if (variables["TYPE"]) == "click -D $TOTALTIME":
-        print("ydotool", (variables["TYPE"]).replace("$TOTALTIME",""),float((variables["TIME"]))*int(variables["UNIT"]), (variables["BUTTON"]))
+        print("ydotool", (variables["TYPE"]).replace("$TOTALTIME","0.01"),(variables["BUTTON"]))
     else:
-        print("ydotool", (variables["TYPE"]).replace("$TOTALTIME",""),(variables["BUTTON"]))
+        print("ydotool", (variables["TYPE"]).replace("$TOTALTIME",(variables["BUTTON"])))
+    print("sleep",float((variables["TIME"]))*float(variables["UNIT"]))
+    return
 
 
 def set_time(time):
@@ -71,10 +85,10 @@ def load_settings(ui):
         ui.timebox.setValue(float(variables["TIME"]))
 
     unit_map = {
-        "1": "ms",
-        "1000":"s",
-        "60000":"mns",
-        "360000":"hrs"
+        "0.001": "ms",
+        "1":"s",
+        "60":"mns",
+        "360":"hrs"
     }
     if variables.get("UNIT") in unit_map:
         ui.unitpicker.setCurrentText(unit_map[variables["UNIT"]])
@@ -148,6 +162,7 @@ class Ui_Manage(object):
 "    font-size: 24px;\n"
 "}")
         self.label.setScaledContents(False)
+        self.label.setText("Click every:")
         self.label.setObjectName("label")
         self.tabWidget = QtWidgets.QTabWidget(parent=Manage)
         self.tabWidget.setGeometry(QtCore.QRect(240, 20, 271, 321))
@@ -375,7 +390,6 @@ f"image: url({icons / 'ebottom.svg'});\n"
 
     def retranslateUi(self, Manage):
         _translate = QtCore.QCoreApplication.translate
-        self.label.setText(_translate("Manage", "Click every:"))
         self.label_2.setText(_translate("Manage", "scr. up"))
         self.label_3.setText(_translate("Manage", "scr. down"))
         self.MidClick.setText(_translate("Manage", "Mid"))
@@ -383,33 +397,20 @@ f"image: url({icons / 'ebottom.svg'});\n"
         self.keySequenceEdit.setKeySequence(_translate("Manage", "E"))
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_2), _translate("Manage", "Keys"))
 
-
-
-
-
     def LeftClick_GotClicked(self):
         dothething("0xC0", clickering)
-        self.timebox.setEnabled(True)
-        self.unitpicker.setEnabled(True)
 
     def RightClick_GotClicked(self):
         dothething("0xC1", clickering)
-        self.timebox.setEnabled(True)
 
     def MidClick_GotClicked(self):
-        dothething("0XC2", clickering)
-        self.timebox.setEnabled(True)
-        self.unitpicker.setEnabled(True)
+        dothething("0xC2", clickering)
 
     def ScrollUp_GotClicked(self):
         dothething("-x 0 -y 1", scrollering)
-        self.timebox.setEnabled(False)
-        self.unitpicker.setEnabled(False)
 
     def ScrollDown_GotClicked(self):
         dothething("-x 0 -y -1", scrollering)
-        self.timebox.setEnabled(False)
-        self.unitpicker.setEnabled(False)
 
     def Time_GotChanged(self, value):
         set_time(value)
@@ -417,18 +418,14 @@ f"image: url({icons / 'ebottom.svg'});\n"
 
     def Unit_GotChanged(self, value):
         if value == "ms":
-            unit = 1
-            print("ms")
+            unit = 0.001
         if value == "s":
-            unit = 1000
-            print("s")
+            unit = 1
         if value == "mns":
-            unit = 60000
-            print("mns")
+            unit = 60
         if value == "hrs":
-            unit = 360000
-            print("hrs")
-        print(unit)
+            unit = 360
+        print(value, unit)
         dothething("null", "null")
         set_unit(unit)
 
