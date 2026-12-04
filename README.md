@@ -14,7 +14,7 @@ eToTheipi is a GUI wrapper that essentially turns ydotool into an extremely simp
 Why use this instead of anything else? That's because there is no "anything else". The Wayland autoclickers I found myself worked only by simulating a remote desktop session. And I am not leaving a remote desktop session running when I want to occasionally turn on an autoclicker. This one doesn't bug you with the Lil "do you want to share your screen" prompt. Once you set it up, it's done. Works really similarly to OP autoclicker on Windows, but it can only click. Unless you edit the file to do it. Check the screenshot at the end.
 
 AI has been used for this project, but it was mostly for the basic version of the .sh file and for the simple definitions which I didn't know how to write. All other use of AI was to educate myself on what tool I could use and how.
-You will have to make your own .desktop file for the GUI, but the .sh file works anywhere as long as you can assign a keybind to it.
+You will have to make your own .desktop file for the GUI, but the .sh file works anywhere on its own as long as you can assign a keybind to it.
 
 
 i dont actually know if anyone else made something like this. if i stole someones idea, i didnt know it existed.
