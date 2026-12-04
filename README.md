@@ -16,21 +16,24 @@ Why use this instead of anything else? That's because there is no "anything else
 AI has been used for this project, but it was mostly for the basic version of the .sh file and for the simple definitions which I didn't know how to write. All other use of AI was to educate myself on what tool I could use and how.
 You will have to make your own .desktop file for the GUI, but the .sh file works anywhere as long as you can assign a keybind to it.
 
-# Prerequisites
-Python (for the GUI)
-Ydotool
-Bash (its usually preinstalled)
-
 
 i dont actually know if anyone else made something like this. if i stole someones idea, i didnt know it existed.
 
+# Prerequisites
+Python (for the GUI)
+
+Ydotool
+
+Bash (its usually preinstalled)
+
 # Installation
-(assuming the prerequisites 
+(assuming the prerequisites are already installed and set up)
+
 Just download the full repo (without README.md) and put it somewhere. Anywhere should be fine. If you don't know where, just put it in Documents or Home. Or git clone the repository.
 
-Move everything to a single folder and allow all the scripts to execute by using chmod +x /path/to/script.(sh/py).*
+Move everything to a single folder and allow all the scripts to execute by using chmod +x /path/to/script.(sh/py).
 
-Make a desktop file for the python file, make sure to set exec as python3 /path/to/python.py.
+Make a desktop file for the python file, make sure to set exec as "python3 '/path/to/python.py'" (without double quotes and with the single quotes if the path contains spaces.
 Set a keybind for the bash (.sh) file in your desktop environment. It's a toggle, meaning every time you execute the command, it toggles the autoclicker on and off.
 
 <img width="470" height="372" alt="image" src="https://github.com/user-attachments/assets/804d25a5-dae2-4729-a3f3-d56a5f1f3579" />
