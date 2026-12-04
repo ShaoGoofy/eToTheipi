@@ -42,3 +42,4 @@ Also, the autoclicker can break online cps tests. its too fast. I don't remember
 Even with Chatgpt, this project has been a learning experience for me. If you want to learn python, the way I do it is i ask AI to read the code to me and explain step by step what each part does and how.
 
 
+PS: you can edit the values of the variables and they go back to normal once you set them using the PYUI
