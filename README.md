@@ -36,6 +36,13 @@ Move everything to a single folder and allow all the scripts to execute by using
 Make a desktop file for the python file, make sure to set exec as "python3 '/path/to/python.py'" (without double quotes and with the single quotes if the path contains spaces.
 Set a keybind for the bash (.sh) file in your desktop environment. It's a toggle, meaning every time you execute the command, it toggles the autoclicker on and off.
 
+
+# Features that will be added soon* 
+-Macro recorder, editor and the macro itself
+
+-Anti-detection (cps randomizer with adjustible field)
+
+
 <img width="470" height="372" alt="image" src="https://github.com/user-attachments/assets/804d25a5-dae2-4729-a3f3-d56a5f1f3579" />
 
 
@@ -44,9 +51,6 @@ Also, the autoclicker can break online cps tests. its too fast. I don't remember
 
 Even with Chatgpt, this project has been a learning experience for me. If you want to learn python, the way I do it is i ask AI to read the code to me and explain step by step what each part does and how.
 
-
-features to add:
--Macro
--Anti-detection
-
 PS: you can edit the values of the variables and they go back to normal once you set them using the PYUI
+
+*never or in ~1 year
