@@ -53,4 +53,4 @@ Even with Chatgpt, this project has been a learning experience for me. If you wa
 
 PS: you can edit the values of the variables and they go back to normal once you set them using the PYUI
 
-*never or in ~1 year
+*never or in ~6 months
